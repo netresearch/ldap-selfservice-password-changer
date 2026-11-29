@@ -8,6 +8,7 @@ import (
 	"html/template"
 
 	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
+	webstatic "github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
 )
 
 //go:embed index.html
@@ -115,6 +116,8 @@ func makeSlice(args ...any) []any {
 
 // parseCommonTemplates parses all shared atom and molecule templates.
 func parseCommonTemplates(tpl *template.Template) error {
+	tpl.Funcs(templateFuncs())
+
 	templates := []string{
 		rawIcons,
 		rawButtonPrimary,
@@ -159,15 +162,20 @@ func brandingFor(opts *options.Opts) options.Branding {
 	return opts.Branding
 }
 
-// renderTemplate renders a template with common setup logic.
-func renderTemplate(templateName, rawTemplate string, data any) ([]byte, error) {
-	funcs := template.FuncMap{
+// templateFuncs returns the functions every template may call. asset maps an
+// embedded script or stylesheet to its versioned URL.
+func templateFuncs() template.FuncMap {
+	return template.FuncMap{
 		"InputOpts": MakeInputOpts,
 		"slice":     makeSlice,
+		"asset":     webstatic.AssetPath,
 	}
+}
 
+// renderTemplate renders a template with common setup logic.
+func renderTemplate(templateName, rawTemplate string, data any) ([]byte, error) {
 	// Parse dependencies first, BEFORE parsing main template
-	tpl := template.New(templateName).Funcs(funcs)
+	tpl := template.New(templateName)
 
 	// Parse common atom and molecule templates
 	if err := parseCommonTemplates(tpl); err != nil {

@@ -8,6 +8,7 @@ package main
 import (
 	"log"
 	"net/http"
+	"strings"
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/static"
@@ -46,6 +47,7 @@ func main() {
 	}
 
 	app := fiber.New()
+	app.Use(strings.TrimSuffix(webstatic.AssetPath(""), "/"), static.New("", static.Config{FS: webstatic.Static}))
 	app.Use("/static", static.New("", static.Config{FS: webstatic.Static}))
 	app.Get("/", func(c fiber.Ctx) error {
 		c.Set("Content-Type", fiber.MIMETextHTMLCharsetUTF8)

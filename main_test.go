@@ -24,6 +24,7 @@ import (
 	"github.com/netresearch/ldap-selfservice-password-changer/internal/csp"
 	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
 	"github.com/netresearch/ldap-selfservice-password-changer/internal/rpchandler"
+	webstatic "github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
 )
 
 // TestRunHealthCheckSuccess tests runHealthCheck with a successful health endpoint.
@@ -497,27 +498,37 @@ func TestBuildApp_BrandingOverlayIsServed(t *testing.T) {
 	assert.Equal(t, http.StatusOK, fallback.StatusCode, "unoverridden assets must fall back to the embedded FS")
 }
 
-// TestBuildApp_ScriptsAreRevalidated checks that scripts are served with
-// no-cache while other assets keep the long max-age: the templates render the
-// submit buttons disabled and only the current scripts enable them.
-func TestBuildApp_ScriptsAreRevalidated(t *testing.T) {
+// TestBuildApp_VersionedAssets checks that scripts and the stylesheet are
+// served under their content version with a long immutable cache lifetime,
+// and that an unknown version does not resolve: the templates render the
+// submit buttons disabled and only the current scripts enable them, so a page
+// must never load scripts from another release.
+func TestBuildApp_VersionedAssets(t *testing.T) {
 	app, err := buildApp(&options.Opts{})
 	require.NoError(t, err)
 
-	cases := map[string]string{
-		"/static/js/app.js":         "no-cache",
-		"/static/js/form-submit.js": "no-cache",
-		"/static/favicon.ico":       fmt.Sprintf("public, max-age=%d", staticCacheMaxAgeSeconds),
-	}
-	for path, want := range cases {
+	get := func(path string) (int, string) {
+		t.Helper()
 		req := httptest.NewRequestWithContext(context.Background(), http.MethodGet, path, http.NoBody)
 		resp, err := app.Test(req)
 		require.NoError(t, err)
-		_ = resp.Body.Close()
-
-		require.Equal(t, http.StatusOK, resp.StatusCode, path)
-		assert.Equal(t, want, resp.Header.Get("Cache-Control"), path)
+		defer func() { _ = resp.Body.Close() }()
+		return resp.StatusCode, resp.Header.Get("Cache-Control")
 	}
+
+	immutable := fmt.Sprintf("public, max-age=%d, immutable", versionedAssetMaxAgeSeconds)
+	for _, name := range []string{"js/app.js", "js/form-submit.js", "styles.css"} {
+		status, cacheControl := get(webstatic.AssetPath(name))
+		require.Equal(t, http.StatusOK, status, name)
+		assert.Equal(t, immutable, cacheControl, name)
+	}
+
+	status, _ := get(webstatic.VersionedPrefix + "0000000000000000/js/app.js")
+	assert.Equal(t, http.StatusNotFound, status, "an unknown version must not serve a script")
+
+	status, cacheControl := get("/static/favicon.ico")
+	require.Equal(t, http.StatusOK, status)
+	assert.Equal(t, fmt.Sprintf("public, max-age=%d", staticCacheMaxAgeSeconds), cacheControl)
 }
 
 // TestRegisterCorePages verifies the real registerCorePages function wires

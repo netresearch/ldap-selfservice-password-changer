@@ -38,6 +38,9 @@ const (
 	defaultIdleTimeout       = 120 * time.Second
 	cleanupIntervalMinutes   = 5 * time.Minute
 	staticCacheMaxAgeSeconds = 24 * 60 * 60
+	// versionedAssetMaxAgeSeconds is one year, the conventional ceiling for
+	// assets whose URL changes with their content.
+	versionedAssetMaxAgeSeconds = 365 * 24 * 60 * 60
 )
 
 // healthCheckFlag is the CLI flag that triggers a standalone health-check run.
@@ -231,23 +234,29 @@ func buildApp(opts *options.Opts) (*fiber.App, error) {
 		return nil, fmt.Errorf("branding assets: %w", err)
 	}
 
-	app.Use("/static", static.New("", static.Config{
+	// Scripts and the stylesheet are referenced through webstatic.AssetPath, so
+	// their URL changes with their content and a cached copy can never outlive a
+	// deploy. Registered before the plain /static mount, which would otherwise
+	// look for a file named v/<version>/...
+	app.Use(strings.TrimSuffix(webstatic.AssetPath(""), "/"), static.New("", static.Config{
 		FS:             assets,
-		MaxAge:         staticCacheMaxAgeSeconds,
-		ModifyResponse: revalidateScripts,
+		MaxAge:         versionedAssetMaxAgeSeconds,
+		ModifyResponse: markImmutable,
+	}))
+
+	app.Use("/static", static.New("", static.Config{
+		FS:     assets,
+		MaxAge: staticCacheMaxAgeSeconds,
 	}))
 
 	return app, nil
 }
 
-// revalidateScripts makes browsers revalidate the scripts on every page load.
-// The script URLs carry no version, so a copy cached for staticCacheMaxAgeSeconds
-// would keep running old code against templates from a newer deploy; the
-// templates render the submit buttons disabled and rely on the current scripts
-// to enable them.
-func revalidateScripts(c fiber.Ctx) error {
-	if strings.HasPrefix(c.Path(), "/static/js/") {
-		c.Set(fiber.HeaderCacheControl, "no-cache")
+// markImmutable tells browsers that a versioned asset never changes under its
+// URL, so they skip revalidation for the whole max-age.
+func markImmutable(c fiber.Ctx) error {
+	if c.Response().StatusCode() == fiber.StatusOK {
+		c.Set(fiber.HeaderCacheControl, fmt.Sprintf("public, max-age=%d, immutable", versionedAssetMaxAgeSeconds))
 	}
 	return nil
 }
