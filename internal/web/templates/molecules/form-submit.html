@@ -1,6 +1,11 @@
 {{define "form-submit"}}
 <div class="space-y-[2px]" data-purpose="submit">
   {{ template "button-primary" . }}
+  <noscript>
+    <p class="text-sm text-error-dark dark:text-error-light">
+      This form needs JavaScript. Enable JavaScript in your browser and reload the page.
+    </p>
+  </noscript>
 
   <div class="text-xs text-error-dark dark:text-error-light" data-purpose="errors" role="alert" aria-live="assertive"></div>
 </div>

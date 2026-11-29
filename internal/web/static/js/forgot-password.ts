@@ -195,4 +195,8 @@ export const init = (rawMode: string) => {
   form.addEventListener("submit", (e) => {
     void handleSubmit(e);
   });
+
+  // The template renders the submit button disabled, so the browser's native
+  // submit cannot send the fields before this handler exists.
+  submitButton.disabled = false;
 };

@@ -24,7 +24,7 @@
       <main role="main">
         {{ template "page-title" (slice "Change Your Password" "" "Password Change Form") }}
 
-        <form class="space-y-4" id="form" aria-label="Password change form" autocomplete="on">
+        <form class="space-y-4" id="form" method="post" aria-label="Password change form" autocomplete="on">
           <!-- Error summary for screen readers and focus management (WCAG 3.3.6) -->
           <div
             id="error-summary"

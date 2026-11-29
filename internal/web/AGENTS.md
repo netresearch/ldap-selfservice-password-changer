@@ -26,7 +26,7 @@ Note: HTTP handlers, middleware, and server setup are in `main.go` at the projec
 - **WCAG 2.2 AAA target**: 7:1 contrast, keyboard navigation, screen reader support, adaptive density; third-party Turnstile content is outside this scope
 - **Ultra-strict TypeScript**: All strict flags enabled, no `any` types
 - **Tailwind CSS 4**: Utility-first, dark mode, responsive, accessible patterns
-- **Progressive enhancement**: Works without JavaScript (forms submit via HTTP) when Cloudflare Turnstile is disabled
+- **JavaScript required**: The forms submit only through the TypeScript handlers to `/api/rpc`. Each form declares `method="post"` and its submit button is rendered `disabled` until the handler is registered, so a native submit never puts field values into a URL; a `<noscript>` notice tells users without JavaScript
 - **Password manager friendly**: Proper autocomplete attributes
 
 ## Setup/Environment
