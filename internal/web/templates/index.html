@@ -7,7 +7,7 @@
     <link rel="modulepreload" href="{{ asset "js/form-submit.js" }}" crossorigin="anonymous" />
     {{ if not (or .branding.Dir .branding.HasDarkLogo) }}
     <link rel="stylesheet" href="{{ asset "companion/avatar.css" }}" />
-    <script type="module" src="{{ asset "companion/keyholder-login.js" }}" async></script>
+    <script type="module" src="{{ asset "companion/keyholder-login.js" }}"></script>
     {{ end }}
     {{ if .opts.CfTurnstileEnabled }}
     <script
