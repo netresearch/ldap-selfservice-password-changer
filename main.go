@@ -232,11 +232,24 @@ func buildApp(opts *options.Opts) (*fiber.App, error) {
 	}
 
 	app.Use("/static", static.New("", static.Config{
-		FS:     assets,
-		MaxAge: staticCacheMaxAgeSeconds,
+		FS:             assets,
+		MaxAge:         staticCacheMaxAgeSeconds,
+		ModifyResponse: revalidateScripts,
 	}))
 
 	return app, nil
+}
+
+// revalidateScripts makes browsers revalidate the scripts on every page load.
+// The script URLs carry no version, so a copy cached for staticCacheMaxAgeSeconds
+// would keep running old code against templates from a newer deploy; the
+// templates render the submit buttons disabled and rely on the current scripts
+// to enable them.
+func revalidateScripts(c fiber.Ctx) error {
+	if strings.HasPrefix(c.Path(), "/static/js/") {
+		c.Set(fiber.HeaderCacheControl, "no-cache")
+	}
+	return nil
 }
 
 // rpcHandleFunc is the minimal surface of *rpchandler.Handler used by

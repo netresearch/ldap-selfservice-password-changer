@@ -4,6 +4,7 @@
     <title>{{ .branding.PageTitle }}</title>
     {{ template "html-head" }} {{ template "theme-init-script" }} {{ template "density-init-script" }}
     <link rel="modulepreload" href="/static/js/app.js" crossorigin="anonymous" />
+    <link rel="modulepreload" href="/static/js/form-submit.js" crossorigin="anonymous" />
     {{ if not (or .branding.Dir .branding.HasDarkLogo) }}
     <link rel="stylesheet" href="/static/companion/avatar.css" />
     <script type="module" src="/static/companion/keyholder-login.js"></script>
@@ -25,6 +26,7 @@
         {{ template "page-title" (slice "Change Your Password" "" "Password Change Form") }}
 
         <form class="space-y-4" id="form" method="post" aria-label="Password change form" autocomplete="on">
+          {{ template "noscript-notice" }}
           <!-- Error summary for screen readers and focus management (WCAG 3.3.6) -->
           <div
             id="error-summary"

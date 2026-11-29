@@ -67,6 +67,9 @@ var rawPageTitle string
 //go:embed molecules/turnstile.html
 var rawTurnstile string
 
+//go:embed molecules/noscript-notice.html
+var rawNoscriptNotice string
+
 // HTML input types accepted by MakeInputOpts.
 const (
 	inputTypePassword = "password"
@@ -129,6 +132,7 @@ func parseCommonTemplates(tpl *template.Template) error {
 		rawSuccessMessage,
 		rawPageTitle,
 		rawTurnstile,
+		rawNoscriptNotice,
 	}
 
 	for _, tmpl := range templates {

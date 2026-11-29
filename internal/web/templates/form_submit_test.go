@@ -18,6 +18,7 @@ import (
 type formSubmitState struct {
 	method          string
 	submitDisabled  bool
+	submitNoRestore bool
 	submitButtons   int
 	hasNoscriptNote bool
 }
@@ -39,6 +40,7 @@ func readFormSubmitState(t *testing.T, page []byte) formSubmitState {
 			case inForm && n.Data == "button" && attr(n, "type") == "submit":
 				state.submitButtons++
 				state.submitDisabled = hasAttr(n, "disabled")
+				state.submitNoRestore = attr(n, "autocomplete") == "off"
 			case inForm && n.Data == "noscript":
 				state.hasNoscriptNote = true
 			}
@@ -93,6 +95,8 @@ func TestFormsCannotSubmitFieldsInURL(t *testing.T) {
 			assert.Equal(t, "post", state.method, "form must declare method=\"post\"")
 			require.Equal(t, 1, state.submitButtons, "form must hold exactly one submit button")
 			assert.True(t, state.submitDisabled, "submit button must be rendered disabled until the handler enables it")
+			assert.True(t, state.submitNoRestore,
+				"submit button must carry autocomplete=\"off\" so Firefox does not restore it enabled on reload")
 			assert.True(t, state.hasNoscriptNote, "form must tell users without JavaScript that it needs JavaScript")
 		})
 	}

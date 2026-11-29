@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -494,6 +495,29 @@ func TestBuildApp_BrandingOverlayIsServed(t *testing.T) {
 	defer func() { _ = fallback.Body.Close() }()
 
 	assert.Equal(t, http.StatusOK, fallback.StatusCode, "unoverridden assets must fall back to the embedded FS")
+}
+
+// TestBuildApp_ScriptsAreRevalidated checks that scripts are served with
+// no-cache while other assets keep the long max-age: the templates render the
+// submit buttons disabled and only the current scripts enable them.
+func TestBuildApp_ScriptsAreRevalidated(t *testing.T) {
+	app, err := buildApp(&options.Opts{})
+	require.NoError(t, err)
+
+	cases := map[string]string{
+		"/static/js/app.js":         "no-cache",
+		"/static/js/form-submit.js": "no-cache",
+		"/static/favicon.ico":       fmt.Sprintf("public, max-age=%d", staticCacheMaxAgeSeconds),
+	}
+	for path, want := range cases {
+		req := httptest.NewRequestWithContext(context.Background(), http.MethodGet, path, http.NoBody)
+		resp, err := app.Test(req)
+		require.NoError(t, err)
+		_ = resp.Body.Close()
+
+		require.Equal(t, http.StatusOK, resp.StatusCode, path)
+		assert.Equal(t, want, resp.Header.Get("Cache-Control"), path)
+	}
 }
 
 // TestRegisterCorePages verifies the real registerCorePages function wires
