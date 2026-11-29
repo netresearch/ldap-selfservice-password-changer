@@ -630,15 +630,13 @@ return &Opts{
 **File**: `internal/web/templates/index.html`
 
 ```html
-<script type="module" defer>
-  import { init } from "/static/js/app.js";
-
-  init({
-    // ... existing options
-    minDigits: +"{{ .opts.MinDigits }}"
-  });
+<script type="module" src="{{ asset "js/app-init.js" }}" defer
+        data-min-length="{{ .opts.MinLength }}"
+        data-min-digits="{{ .opts.MinDigits }}">
 </script>
 ```
+
+`app-init.ts` reads the `data-*` attributes and passes them to `init()`; the content security policy forbids inline scripts.
 
 #### 5. Add TypeScript Type
 

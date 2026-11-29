@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"fmt"
 	"io/fs"
+	"path"
 	"sort"
 	"strconv"
 	"sync"
@@ -19,9 +20,15 @@ const VersionedPrefix = "/static/v/"
 const versionLength = 16
 
 // versionedGlobs lists the embedded files that change with each release of
-// the templates. They are excluded from the branding overlay, so the embedded
-// copy is what every request gets.
-var versionedGlobs = []string{"js/*.js", "*.css"}
+// the templates. None of them can be replaced by the branding overlay, so the
+// embedded copy is what every request gets.
+var versionedGlobs = []string{
+	"js/*.js",
+	"*.css",
+	"companion/*.js",
+	"companion/*.css",
+	"companion/vendor/*.js",
+}
 
 // AssetVersion returns a hash of the embedded scripts and stylesheet.
 //
@@ -44,6 +51,18 @@ var AssetVersion = sync.OnceValue(func() string {
 // AssetPath("js/app.js").
 func AssetPath(name string) string {
 	return VersionedPrefix + AssetVersion() + "/" + name
+}
+
+// IsVersioned reports whether name, a path relative to the static root, is
+// covered by AssetVersion and may be served under a versioned URL.
+func IsVersioned(name string) bool {
+	for _, pattern := range versionedGlobs {
+		// The patterns are constants, so Match cannot report ErrBadPattern.
+		if ok, err := path.Match(pattern, name); err == nil && ok {
+			return true
+		}
+	}
+	return false
 }
 
 func contentVersion(fsys fs.FS, globs []string) (string, error) {

@@ -45,3 +45,18 @@ func TestAssetPathPointsAtEmbeddedFile(t *testing.T) {
 	require.NoError(t, err)
 	assert.NoError(t, f.Close())
 }
+
+func TestIsVersioned(t *testing.T) {
+	for name, want := range map[string]bool{
+		"js/app.js":                        true,
+		"styles.css":                       true,
+		"companion/keyholder-login.js":     true,
+		"companion/vendor/three.module.js": true,
+		"logo.webp":                        false,
+		"favicon.ico":                      false,
+		"companion/README.md":              false,
+		"js/../logo.webp":                  false,
+	} {
+		assert.Equal(t, want, webstatic.IsVersioned(name), name)
+	}
+}

@@ -17,7 +17,7 @@ func TestKeyholderProgressiveEnhancement(t *testing.T) {
 	}
 	for _, required := range []string{
 		`character="keyholder"`, `src="/static/logo.webp"`,
-		`src="/static/companion/keyholder-login.js"`, `autocomplete="current-password"`,
+		`src="` + static.AssetPath("companion/keyholder-login.js") + `"`, `autocomplete="current-password"`,
 	} {
 		if !strings.Contains(string(page), required) {
 			t.Errorf("missing login enhancement or fallback: %s", required)

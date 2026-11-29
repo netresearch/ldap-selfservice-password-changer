@@ -6,8 +6,8 @@
     <link rel="modulepreload" href="{{ asset "js/app.js" }}" crossorigin="anonymous" />
     <link rel="modulepreload" href="{{ asset "js/form-submit.js" }}" crossorigin="anonymous" />
     {{ if not (or .branding.Dir .branding.HasDarkLogo) }}
-    <link rel="stylesheet" href="/static/companion/avatar.css" />
-    <script type="module" src="/static/companion/keyholder-login.js"></script>
+    <link rel="stylesheet" href="{{ asset "companion/avatar.css" }}" />
+    <script type="module" src="{{ asset "companion/keyholder-login.js" }}"></script>
     {{ end }}
     {{ if .opts.CfTurnstileEnabled }}
     <script

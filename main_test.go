@@ -500,9 +500,10 @@ func TestBuildApp_BrandingOverlayIsServed(t *testing.T) {
 
 // TestBuildApp_VersionedAssets checks that scripts and the stylesheet are
 // served under their content version with a long immutable cache lifetime,
-// and that an unknown version does not resolve: the templates render the
-// submit buttons disabled and only the current scripts enable them, so a page
-// must never load scripts from another release.
+// and that another version still resolves without being cached: the templates
+// render the submit buttons disabled and only the scripts enable them, so a
+// page must always get scripts and must never keep scripts from another
+// release.
 func TestBuildApp_VersionedAssets(t *testing.T) {
 	app, err := buildApp(&options.Opts{})
 	require.NoError(t, err)
@@ -517,16 +518,22 @@ func TestBuildApp_VersionedAssets(t *testing.T) {
 	}
 
 	immutable := fmt.Sprintf("public, max-age=%d, immutable", versionedAssetMaxAgeSeconds)
-	for _, name := range []string{"js/app.js", "js/form-submit.js", "styles.css"} {
+	for _, name := range []string{"js/app.js", "js/form-submit.js", "styles.css", "companion/keyholder-login.js"} {
 		status, cacheControl := get(webstatic.AssetPath(name))
 		require.Equal(t, http.StatusOK, status, name)
 		assert.Equal(t, immutable, cacheControl, name)
 	}
 
-	status, _ := get(webstatic.VersionedPrefix + "0000000000000000/js/app.js")
-	assert.Equal(t, http.StatusNotFound, status, "an unknown version must not serve a script")
+	// A page from another build during a rolling deploy must still get its
+	// scripts, but they must not be cached under that version.
+	status, cacheControl := get(webstatic.VersionedPrefix + "0000000000000000/js/app.js")
+	require.Equal(t, http.StatusOK, status, "another version must still serve the current script")
+	assert.Equal(t, "no-cache", cacheControl)
 
-	status, cacheControl := get("/static/favicon.ico")
+	status, _ = get(webstatic.AssetPath("favicon.ico"))
+	assert.Equal(t, http.StatusNotFound, status, "files the version does not cover must not be served under it")
+
+	status, cacheControl = get("/static/favicon.ico")
 	require.Equal(t, http.StatusOK, status)
 	assert.Equal(t, fmt.Sprintf("public, max-age=%d", staticCacheMaxAgeSeconds), cacheControl)
 }

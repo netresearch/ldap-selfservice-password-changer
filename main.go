@@ -234,14 +234,16 @@ func buildApp(opts *options.Opts) (*fiber.App, error) {
 		return nil, fmt.Errorf("branding assets: %w", err)
 	}
 
-	// Scripts and the stylesheet are referenced through webstatic.AssetPath, so
-	// their URL changes with their content and a cached copy can never outlive a
-	// deploy. Registered before the plain /static mount, which would otherwise
-	// look for a file named v/<version>/...
-	app.Use(strings.TrimSuffix(webstatic.AssetPath(""), "/"), static.New("", static.Config{
+	// Scripts and stylesheets are referenced through webstatic.AssetPath, so
+	// their URL changes with their content and a cached copy cannot outlive a
+	// deploy. Any version is answered with the current files: during a rolling
+	// deploy a page from one build can request its assets from another, and a
+	// 404 there would leave the submit button disabled. Only the running
+	// build's version is marked immutable.
+	app.Get(webstatic.VersionedPrefix+":version/*", static.New("", static.Config{
 		FS:             assets,
-		MaxAge:         versionedAssetMaxAgeSeconds,
-		ModifyResponse: markImmutable,
+		Next:           notVersionedAsset,
+		ModifyResponse: versionedCacheControl,
 	}))
 
 	app.Use("/static", static.New("", static.Config{
@@ -252,11 +254,25 @@ func buildApp(opts *options.Opts) (*fiber.App, error) {
 	return app, nil
 }
 
-// markImmutable tells browsers that a versioned asset never changes under its
-// URL, so they skip revalidation for the whole max-age.
-func markImmutable(c fiber.Ctx) error {
-	if c.Response().StatusCode() == fiber.StatusOK {
+// notVersionedAsset skips the versioned route for files the version does not
+// cover, such as the logos a branding directory may replace.
+func notVersionedAsset(c fiber.Ctx) bool {
+	return !webstatic.IsVersioned(c.Params("*"))
+}
+
+// versionedCacheControl marks an asset requested under the running build's
+// version as immutable for a year. An asset requested under another version
+// gets the current file, which may differ from what that version named, so it
+// must not be cached.
+func versionedCacheControl(c fiber.Ctx) error {
+	status := c.Response().StatusCode()
+	if status < fiber.StatusOK || status >= fiber.StatusBadRequest {
+		return nil
+	}
+	if c.Params("version") == webstatic.AssetVersion() {
 		c.Set(fiber.HeaderCacheControl, fmt.Sprintf("public, max-age=%d, immutable", versionedAssetMaxAgeSeconds))
+	} else {
+		c.Set(fiber.HeaderCacheControl, "no-cache")
 	}
 	return nil
 }
