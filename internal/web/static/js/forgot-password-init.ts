@@ -7,6 +7,7 @@
  */
 
 import { init } from "./forgot-password.js";
+import { runInit } from "./form-submit.js";
 
 // Selected by its config attribute (always rendered by the template) rather
 // than by src, so renaming or cache-busting the bundle cannot break it.
@@ -14,4 +15,6 @@ const currentScript = document.querySelector<HTMLScriptElement>("script[data-res
 const mode = currentScript?.dataset["resetIdentifierMode"] ?? "email";
 
 // Initialize forgot password functionality
-init(mode);
+runInit(() => {
+  init(mode);
+});

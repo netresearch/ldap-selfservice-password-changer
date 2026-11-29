@@ -239,7 +239,8 @@ func buildApp(opts *options.Opts) (*fiber.App, error) {
 	// deploy. Any version is answered with the current files: during a rolling
 	// deploy a page from one build can request its assets from another, and a
 	// 404 there would leave the submit button disabled. Only the running
-	// build's version is marked immutable.
+	// build's version is marked immutable. This holds between builds that both
+	// have this route; see docs/api-reference.md for the first rollout.
 	app.Get(webstatic.VersionedPrefix+":version/*", static.New("", static.Config{
 		FS:             assets,
 		Next:           notVersionedAsset,

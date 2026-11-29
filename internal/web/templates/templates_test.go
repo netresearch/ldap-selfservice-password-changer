@@ -653,3 +653,16 @@ func TestParseCommonTemplatesDirectly(t *testing.T) {
 	definedTemplates := tpl.DefinedTemplates()
 	assert.NotEmpty(t, definedTemplates, "should have defined templates")
 }
+
+// TestAssetURLRejectsUnknownNames checks that a template cannot reference a
+// file that is missing or not covered by the asset version.
+func TestAssetURLRejectsUnknownNames(t *testing.T) {
+	url, err := assetURL("js/app.js")
+	require.NoError(t, err)
+	assert.Contains(t, url, "/js/app.js")
+
+	for _, name := range []string{"js/does-not-exist.js", "logo.webp", "js/app.ts"} {
+		_, err := assetURL(name)
+		assert.Error(t, err, name)
+	}
+}

@@ -636,7 +636,14 @@ return &Opts{
 </script>
 ```
 
-`app-init.ts` reads the `data-*` attributes and passes them to `init()`; the content security policy forbids inline scripts.
+The content security policy forbids inline scripts, so the values travel as `data-*` attributes. Read the new one in `internal/web/static/js/app-init.ts` (and `reset-password-init.ts` if the reset page needs it):
+
+```typescript
+const config = {
+  // ... existing fields
+  minDigits: Number(currentScript?.dataset["minDigits"] ?? "0")
+};
+```
 
 #### 5. Add TypeScript Type
 

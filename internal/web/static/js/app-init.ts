@@ -7,6 +7,7 @@
  */
 
 import { init } from "./app.js";
+import { runInit } from "./form-submit.js";
 
 const currentScript = document.querySelector<HTMLScriptElement>('script[src*="app-init.js"]');
 
@@ -19,4 +20,6 @@ const config = {
   passwordCanIncludeUsername: currentScript?.dataset["passwordCanIncludeUsername"] === "true"
 };
 
-init(config);
+runInit(() => {
+  init(config);
+});

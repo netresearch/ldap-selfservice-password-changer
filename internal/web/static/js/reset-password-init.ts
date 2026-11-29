@@ -7,6 +7,7 @@
  */
 
 import { init } from "./reset-password.js";
+import { runInit } from "./form-submit.js";
 
 const currentScript = document.querySelector<HTMLScriptElement>('script[src*="reset-password-init.js"]');
 
@@ -18,4 +19,6 @@ const config = {
   minLowercase: Number(currentScript?.dataset["minLowercase"] ?? "0")
 };
 
-init(config);
+runInit(() => {
+  init(config);
+});
