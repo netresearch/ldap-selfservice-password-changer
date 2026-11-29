@@ -12,6 +12,28 @@ export type DensityMode = "auto" | "comfortable" | "compact";
 export type DensityState = "comfortable" | "compact"; // actual applied state
 
 /**
+ * Reads a stored preference. A browser that blocks site data throws on any
+ * localStorage access; the preference then falls back to the default, so the
+ * page's form still starts.
+ */
+const readSetting = (key: string): string | null => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+/** Stores a preference; a blocked localStorage only means it is not kept. */
+const writeSetting = (key: string, value: string): void => {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Site data is blocked; the preference applies to this page only.
+  }
+};
+
+/**
  * Initialize theme toggle functionality
  * Handles three-state theme cycling: auto → light → dark → auto
  */
@@ -23,7 +45,7 @@ export const initThemeToggle = () => {
 
   if (themeToggle && themeLightIcon && themeDarkIcon && themeAutoIcon) {
     // Initialize button state from localStorage
-    const storedTheme = (localStorage.getItem("theme") ?? "auto") as ThemeMode;
+    const storedTheme = (readSetting("theme") ?? "auto") as ThemeMode;
 
     const applyTheme = (theme: ThemeMode) => {
       themeToggle.dataset["theme"] = theme;
@@ -47,15 +69,15 @@ export const initThemeToggle = () => {
       // Apply theme
       if (theme === "light") {
         document.documentElement.classList.remove("dark");
-        localStorage.setItem("theme", "light");
+        writeSetting("theme", "light");
       } else if (theme === "dark") {
         document.documentElement.classList.add("dark");
-        localStorage.setItem("theme", "dark");
+        writeSetting("theme", "dark");
       } else {
         // Auto: follow OS preference
         const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.classList.toggle("dark", prefersDark);
-        localStorage.setItem("theme", "auto");
+        writeSetting("theme", "auto");
       }
 
       // Anything that has to follow the applied theme but cannot read a CSS
@@ -115,7 +137,7 @@ export const initDensityToggle = () => {
     const applyDensity = (mode: DensityMode) => {
       // Store user's mode preference (not the applied state)
       densityToggle.dataset["densityMode"] = mode;
-      localStorage.setItem("densityMode", mode);
+      writeSetting("densityMode", mode);
 
       // Determine actual state to apply
       const actualState: DensityState = mode === "auto" ? determineDensityFromPreferences() : mode;
@@ -146,7 +168,7 @@ export const initDensityToggle = () => {
     };
 
     // Initialize on page load
-    const storedMode = (localStorage.getItem("densityMode") ?? "auto") as DensityMode;
+    const storedMode = (readSetting("densityMode") ?? "auto") as DensityMode;
     applyDensity(storedMode);
 
     // Set up reactive monitoring for system preference changes
