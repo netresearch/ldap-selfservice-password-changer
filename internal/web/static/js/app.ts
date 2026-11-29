@@ -12,6 +12,7 @@ import {
   toggleValidator
 } from "./validators.js";
 import { initThemeToggle, initDensityToggle } from "./toggles.js";
+import { bindSubmit } from "./form-submit.js";
 import {
   type FieldError,
   setFieldErrors,
@@ -270,11 +271,5 @@ export const init = (opts: Opts) => {
     }
   };
 
-  form.addEventListener("submit", (e) => {
-    void handleSubmit(e);
-  });
-
-  // The template renders the submit button disabled, so the browser's native
-  // submit cannot send the fields before this handler exists.
-  submitButton.disabled = false;
+  bindSubmit(form, submitButton, handleSubmit);
 };
