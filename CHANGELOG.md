@@ -9,6 +9,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.8.0] - 2026-11-30
+
+### Security
+
+- **Passwords no longer end up in the URL when a form is submitted without JavaScript** ([#741](https://github.com/netresearch/ldap-selfservice-password-changer/pull/741)).
+  The change-password, reset and forgot-password forms declared no method. Without JavaScript, or before the page
+  script had started, the browser sent them as GET to the current URL, so username, current and new password landed
+  in the query string, the browser history and any proxy access log. The forms now declare `method="post"`, the
+  submit button stays disabled until the page script has registered its handler, and a notice tells users without
+  JavaScript that the form needs it.
+
+### Changed
+
+- **Scripts and stylesheets are served under content-versioned URLs** ([#741](https://github.com/netresearch/ldap-selfservice-password-changer/pull/741)),
+  `/static/v/<version>/…`, cached for a year as immutable. A browser can no longer run scripts cached from an
+  earlier release against the pages of a newer one. **Upgrade note:** an instance of v1.7.2 or earlier does not
+  know these URLs. When several instances serve the service, roll out v1.8.0 with sticky sessions or one instance
+  at a time; otherwise a page from a new instance can get a 404 for its script from an old one, and its submit
+  button stays disabled.
+- `valyala/fasthttp` is updated to 1.80.0 ([#737](https://github.com/netresearch/ldap-selfservice-password-changer/pull/737)).
+
+### Fixed
+
+- The forms start when the browser blocks site data ([#741](https://github.com/netresearch/ldap-selfservice-password-changer/pull/741)).
+  Reading the theme and density preference from `localStorage` threw and stopped the page script; the preference
+  now falls back to the default.
+- A page script that throws while starting shows a message in the form instead of leaving it unresponsive ([#741](https://github.com/netresearch/ldap-selfservice-password-changer/pull/741)).
+
+---
+
 ## [v1.7.2] - 2026-11-21
 
 ### Security
