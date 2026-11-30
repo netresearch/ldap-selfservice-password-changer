@@ -10,7 +10,7 @@ require (
 	github.com/netresearch/simple-ldap-go v1.18.1
 	github.com/stretchr/testify v1.12.1
 	github.com/valyala/fasthttp v1.80.0
-	golang.org/x/net v0.62.0
+	golang.org/x/net v0.63.0
 )
 
 require (
