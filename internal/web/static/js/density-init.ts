@@ -9,7 +9,7 @@
 
 function initDensity(): void {
   // A browser that blocks site data throws on localStorage; fall back to auto.
-  let storedDensityMode = "auto";
+  let storedDensityMode: string;
   try {
     storedDensityMode = localStorage.getItem("densityMode") ?? "auto";
   } catch {

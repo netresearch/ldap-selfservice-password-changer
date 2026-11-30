@@ -6,7 +6,7 @@
 function initTheme(): void {
   // Initialize theme before page renders to prevent flash
   // A browser that blocks site data throws on localStorage; fall back to auto.
-  let storedTheme: string | null = null;
+  let storedTheme: string | null;
   try {
     storedTheme = localStorage.getItem("theme");
   } catch {
