@@ -1,5 +1,6 @@
 import { mustNotBeEmpty, isValidEmail } from "./validators.js";
 import { initThemeToggle, initDensityToggle } from "./toggles.js";
+import { bindSubmit } from "./form-submit.js";
 import { type FieldError, setFieldErrors, setSubmitError, updateErrorSummary } from "./error-utils.js";
 import {
   ensureTurnstileWidget,
@@ -192,7 +193,5 @@ export const init = (rawMode: string) => {
     }
   };
 
-  form.addEventListener("submit", (e) => {
-    void handleSubmit(e);
-  });
+  bindSubmit(form, submitButton, handleSubmit);
 };

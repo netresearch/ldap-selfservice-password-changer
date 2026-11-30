@@ -38,6 +38,9 @@ const (
 	defaultIdleTimeout       = 120 * time.Second
 	cleanupIntervalMinutes   = 5 * time.Minute
 	staticCacheMaxAgeSeconds = 24 * 60 * 60
+	// versionedAssetMaxAgeSeconds is one year, the conventional ceiling for
+	// assets whose URL changes with their content.
+	versionedAssetMaxAgeSeconds = 365 * 24 * 60 * 60
 )
 
 // healthCheckFlag is the CLI flag that triggers a standalone health-check run.
@@ -231,12 +234,48 @@ func buildApp(opts *options.Opts) (*fiber.App, error) {
 		return nil, fmt.Errorf("branding assets: %w", err)
 	}
 
+	// Scripts and stylesheets are referenced through webstatic.AssetPath, so
+	// their URL changes with their content and a cached copy cannot outlive a
+	// deploy. Any version is answered with the current files: during a rolling
+	// deploy a page from one build can request its assets from another, and a
+	// 404 there would leave the submit button disabled. Only the running
+	// build's version is marked immutable. This holds between builds that both
+	// have this route; see docs/api-reference.md for the first rollout.
+	app.Get(webstatic.VersionedPrefix+":version/*", static.New("", static.Config{
+		FS:             assets,
+		Next:           notVersionedAsset,
+		ModifyResponse: versionedCacheControl,
+	}))
+
 	app.Use("/static", static.New("", static.Config{
 		FS:     assets,
 		MaxAge: staticCacheMaxAgeSeconds,
 	}))
 
 	return app, nil
+}
+
+// notVersionedAsset skips the versioned route for files the version does not
+// cover, such as the logos a branding directory may replace.
+func notVersionedAsset(c fiber.Ctx) bool {
+	return !webstatic.IsVersioned(c.Params("*"))
+}
+
+// versionedCacheControl marks an asset requested under the running build's
+// version as immutable for a year. An asset requested under another version
+// gets the current file, which may differ from what that version named, so it
+// must not be cached.
+func versionedCacheControl(c fiber.Ctx) error {
+	status := c.Response().StatusCode()
+	if status < fiber.StatusOK || status >= fiber.StatusBadRequest {
+		return nil
+	}
+	if c.Params("version") == webstatic.AssetVersion() {
+		c.Set(fiber.HeaderCacheControl, fmt.Sprintf("public, max-age=%d, immutable", versionedAssetMaxAgeSeconds))
+	} else {
+		c.Set(fiber.HeaderCacheControl, "no-cache")
+	}
+	return nil
 }
 
 // rpcHandleFunc is the minimal surface of *rpchandler.Handler used by

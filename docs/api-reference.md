@@ -317,16 +317,11 @@ app.Use(compress.New(compress.Config{
 
 ### Caching
 
-**Location**: main.go:38-41
+**Location**: `buildApp` in main.go, `internal/web/static/version.go`
 
-Static assets cached for 24 hours:
+Scripts and stylesheets (`js/*.js`, `*.css`, the companion files) are referenced as `/static/v/<version>/<file>`, where `<version>` is a hash of their embedded content. Requests under the running build's version get `Cache-Control: public, max-age=31536000, immutable`. Requests under any other version get the current file with `Cache-Control: no-cache`, so a page from another build during a rolling deploy still loads. All other files under `/static/` get `Cache-Control: public, max-age=86400`.
 
-```go
-app.Use("/static", filesystem.New(filesystem.Config{
-  Root:   http.FS(static.Static),
-  MaxAge: 24 * 60 * 60,
-}))
-```
+The first rolling deploy of a build that introduces `/static/v/` needs sticky sessions or a single instance: an older instance has no versioned route and answers 404, and the page's submit button then stays disabled.
 
 ### Body Limits
 

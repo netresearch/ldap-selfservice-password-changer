@@ -8,7 +8,13 @@
  */
 
 function initDensity(): void {
-  const storedDensityMode = localStorage.getItem("densityMode") ?? "auto";
+  // A browser that blocks site data throws on localStorage; fall back to auto.
+  let storedDensityMode: string;
+  try {
+    storedDensityMode = localStorage.getItem("densityMode") ?? "auto";
+  } catch {
+    storedDensityMode = "auto";
+  }
 
   const determineDensity = (): string => {
     const isTouch = window.matchMedia("(pointer: coarse)").matches;

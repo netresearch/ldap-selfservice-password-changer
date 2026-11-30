@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -23,6 +24,7 @@ import (
 	"github.com/netresearch/ldap-selfservice-password-changer/internal/csp"
 	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
 	"github.com/netresearch/ldap-selfservice-password-changer/internal/rpchandler"
+	webstatic "github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
 )
 
 // TestRunHealthCheckSuccess tests runHealthCheck with a successful health endpoint.
@@ -494,6 +496,46 @@ func TestBuildApp_BrandingOverlayIsServed(t *testing.T) {
 	defer func() { _ = fallback.Body.Close() }()
 
 	assert.Equal(t, http.StatusOK, fallback.StatusCode, "unoverridden assets must fall back to the embedded FS")
+}
+
+// TestBuildApp_VersionedAssets checks that scripts and the stylesheet are
+// served under their content version with a long immutable cache lifetime,
+// and that another version still resolves without being cached: the templates
+// render the submit buttons disabled and only the scripts enable them, so a
+// page must always get scripts and must never keep scripts from another
+// release.
+func TestBuildApp_VersionedAssets(t *testing.T) {
+	app, err := buildApp(&options.Opts{})
+	require.NoError(t, err)
+
+	get := func(path string) (int, string) {
+		t.Helper()
+		req := httptest.NewRequestWithContext(context.Background(), http.MethodGet, path, http.NoBody)
+		resp, err := app.Test(req)
+		require.NoError(t, err)
+		defer func() { _ = resp.Body.Close() }()
+		return resp.StatusCode, resp.Header.Get("Cache-Control")
+	}
+
+	immutable := fmt.Sprintf("public, max-age=%d, immutable", versionedAssetMaxAgeSeconds)
+	for _, name := range []string{"js/app.js", "js/form-submit.js", "styles.css", "companion/keyholder-login.js"} {
+		status, cacheControl := get(webstatic.AssetPath(name))
+		require.Equal(t, http.StatusOK, status, name)
+		assert.Equal(t, immutable, cacheControl, name)
+	}
+
+	// A page from another build during a rolling deploy must still get its
+	// scripts, but they must not be cached under that version.
+	status, cacheControl := get(webstatic.VersionedPrefix + "0000000000000000/js/app.js")
+	require.Equal(t, http.StatusOK, status, "another version must still serve the current script")
+	assert.Equal(t, "no-cache", cacheControl)
+
+	status, _ = get(webstatic.AssetPath("favicon.ico"))
+	assert.Equal(t, http.StatusNotFound, status, "files the version does not cover must not be served under it")
+
+	status, cacheControl = get("/static/favicon.ico")
+	require.Equal(t, http.StatusOK, status)
+	assert.Equal(t, fmt.Sprintf("public, max-age=%d", staticCacheMaxAgeSeconds), cacheControl)
 }
 
 // TestRegisterCorePages verifies the real registerCorePages function wires

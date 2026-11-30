@@ -3,10 +3,11 @@
   <head>
     <title>{{ .branding.PageTitle }}</title>
     {{ template "html-head" }} {{ template "theme-init-script" }} {{ template "density-init-script" }}
-    <link rel="modulepreload" href="/static/js/app.js" crossorigin="anonymous" />
+    <link rel="modulepreload" href="{{ asset "js/app.js" }}" crossorigin="anonymous" />
+    <link rel="modulepreload" href="{{ asset "js/form-submit.js" }}" crossorigin="anonymous" />
     {{ if not (or .branding.Dir .branding.HasDarkLogo) }}
-    <link rel="stylesheet" href="/static/companion/avatar.css" />
-    <script type="module" src="/static/companion/keyholder-login.js"></script>
+    <link rel="stylesheet" href="{{ asset "companion/avatar.css" }}" />
+    <script type="module" src="{{ asset "companion/keyholder-login.js" }}"></script>
     {{ end }}
     {{ if .opts.CfTurnstileEnabled }}
     <script
@@ -24,7 +25,8 @@
       <main role="main">
         {{ template "page-title" (slice "Change Your Password" "" "Password Change Form") }}
 
-        <form class="space-y-4" id="form" aria-label="Password change form" autocomplete="on">
+        <form class="space-y-4" id="form" method="post" aria-label="Password change form" autocomplete="on">
+          {{ template "noscript-notice" }}
           <!-- Error summary for screen readers and focus management (WCAG 3.3.6) -->
           <div
             id="error-summary"
@@ -72,7 +74,7 @@
     </div>
 
     <!-- Configuration via data attributes for CSP compliance -->
-    <script type="module" src="/static/js/app-init.js" defer
+    <script type="module" src="{{ asset "js/app-init.js" }}" defer
             data-min-length="{{ .opts.MinLength }}"
             data-min-numbers="{{ .opts.MinNumbers }}"
             data-min-symbols="{{ .opts.MinSymbols }}"

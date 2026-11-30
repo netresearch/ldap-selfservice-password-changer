@@ -630,14 +630,19 @@ return &Opts{
 **File**: `internal/web/templates/index.html`
 
 ```html
-<script type="module" defer>
-  import { init } from "/static/js/app.js";
-
-  init({
-    // ... existing options
-    minDigits: +"{{ .opts.MinDigits }}"
-  });
+<script type="module" src="{{ asset "js/app-init.js" }}" defer
+        data-min-length="{{ .opts.MinLength }}"
+        data-min-digits="{{ .opts.MinDigits }}">
 </script>
+```
+
+The content security policy forbids inline scripts, so the values travel as `data-*` attributes. Read the new one in `internal/web/static/js/app-init.ts` (and `reset-password-init.ts` if the reset page needs it):
+
+```typescript
+const config = {
+  // ... existing fields
+  minDigits: Number(currentScript?.dataset["minDigits"] ?? "0")
+};
 ```
 
 #### 5. Add TypeScript Type

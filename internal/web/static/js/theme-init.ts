@@ -5,7 +5,13 @@
 
 function initTheme(): void {
   // Initialize theme before page renders to prevent flash
-  const storedTheme = localStorage.getItem("theme");
+  // A browser that blocks site data throws on localStorage; fall back to auto.
+  let storedTheme: string | null;
+  try {
+    storedTheme = localStorage.getItem("theme");
+  } catch {
+    storedTheme = null;
+  }
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
   if (storedTheme === "dark") {

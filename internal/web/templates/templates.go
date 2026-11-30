@@ -6,8 +6,10 @@ import (
 	_ "embed"
 	"fmt"
 	"html/template"
+	"io/fs"
 
 	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
+	webstatic "github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
 )
 
 //go:embed index.html
@@ -67,6 +69,9 @@ var rawPageTitle string
 //go:embed molecules/turnstile.html
 var rawTurnstile string
 
+//go:embed molecules/noscript-notice.html
+var rawNoscriptNotice string
+
 // HTML input types accepted by MakeInputOpts.
 const (
 	inputTypePassword = "password"
@@ -112,6 +117,8 @@ func makeSlice(args ...any) []any {
 
 // parseCommonTemplates parses all shared atom and molecule templates.
 func parseCommonTemplates(tpl *template.Template) error {
+	tpl.Funcs(templateFuncs())
+
 	templates := []string{
 		rawIcons,
 		rawButtonPrimary,
@@ -129,6 +136,7 @@ func parseCommonTemplates(tpl *template.Template) error {
 		rawSuccessMessage,
 		rawPageTitle,
 		rawTurnstile,
+		rawNoscriptNotice,
 	}
 
 	for _, tmpl := range templates {
@@ -155,15 +163,34 @@ func brandingFor(opts *options.Opts) options.Branding {
 	return opts.Branding
 }
 
-// renderTemplate renders a template with common setup logic.
-func renderTemplate(templateName, rawTemplate string, data any) ([]byte, error) {
-	funcs := template.FuncMap{
+// templateFuncs returns the functions every template may call. asset maps an
+// embedded script or stylesheet to its versioned URL.
+func templateFuncs() template.FuncMap {
+	return template.FuncMap{
 		"InputOpts": MakeInputOpts,
 		"slice":     makeSlice,
+		"asset":     assetURL,
 	}
+}
 
+// assetURL returns the versioned URL of an embedded script or stylesheet. It
+// fails for a name that is not embedded or not covered by the version, so a
+// typo in a template stops rendering at startup instead of producing a URL
+// that answers 404.
+func assetURL(name string) (string, error) {
+	if !webstatic.IsVersioned(name) {
+		return "", fmt.Errorf("asset %q is not a versioned script or stylesheet", name)
+	}
+	if _, err := fs.Stat(webstatic.Static, name); err != nil {
+		return "", fmt.Errorf("asset %q: %w", name, err)
+	}
+	return webstatic.AssetPath(name), nil
+}
+
+// renderTemplate renders a template with common setup logic.
+func renderTemplate(templateName, rawTemplate string, data any) ([]byte, error) {
 	// Parse dependencies first, BEFORE parsing main template
-	tpl := template.New(templateName).Funcs(funcs)
+	tpl := template.New(templateName)
 
 	// Parse common atom and molecule templates
 	if err := parseCommonTemplates(tpl); err != nil {
