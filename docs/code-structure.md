@@ -667,7 +667,7 @@ security assessments record it as an accepted, unimplemented finding
 
 ### Adding New UI Pages
 
-1. Create template in `internal/web/templates/page-name.html`; reference scripts and the stylesheet as `{{ asset "js/page-name.js" }}`, which adds the content version to the URL
+1. Create template in `internal/web/templates/page-name.html`; reference scripts as `{{ asset "js/page-name.js" }}` and the stylesheet as `{{ asset "styles.css" }}`; `asset` adds the content version to the URL
 2. Create TypeScript in `internal/web/static/js/page-name.ts`
 3. Add render function in `internal/web/templates/templates.go`
 4. Add route in `main.go`
