@@ -25,9 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Scripts and stylesheets are served under content-versioned URLs** ([#741](https://github.com/netresearch/ldap-selfservice-password-changer/pull/741)),
   `/static/v/<version>/…`, cached for a year as immutable. A browser can no longer run scripts cached from an
   earlier release against the pages of a newer one. **Upgrade note:** an instance of v1.7.2 or earlier does not
-  know these URLs. When several instances serve the service, roll out v1.8.0 with sticky sessions or one instance
-  at a time; otherwise a page from a new instance can get a 404 for its script from an old one, and its submit
-  button stays disabled.
+  know these URLs. When several instances serve the service behind one load balancer, do not let v1.7.2 and v1.8.0
+  serve side by side without sticky sessions: a page from a v1.8.0 instance can request its script from a v1.7.2
+  instance, get a 404, and its submit button stays disabled. Use sticky sessions for the rollout, or replace all
+  instances at once.
 - `valyala/fasthttp` is updated to 1.80.0 ([#737](https://github.com/netresearch/ldap-selfservice-password-changer/pull/737)).
 
 ### Fixed
