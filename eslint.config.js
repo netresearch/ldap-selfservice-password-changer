@@ -75,6 +75,10 @@ export default defineConfig(
       }
     },
     rules: {
+      // Core rule from js.configs.recommended, which applies to *.js only: a
+      // value that is always overwritten before it is read hides a logic slip.
+      "no-useless-assignment": "error",
+
       // TypeScript-specific rules
       "@typescript-eslint/no-unused-vars": [
         "error",
