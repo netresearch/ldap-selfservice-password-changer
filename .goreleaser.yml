@@ -132,7 +132,7 @@ changelog:
 # GitHub release configuration
 release:
   github:
-    owner: netresearch
+    owner: lufox-digital
     name: ldap-selfservice-password-changer
   draft: false
   prerelease: auto
@@ -167,7 +167,7 @@ release:
 
     **Docker:**
     ```bash
-    docker pull ghcr.io/netresearch/ldap-selfservice-password-changer:{{ .Tag }}
+    docker pull ghcr.io/lufox-digital/ldap-selfservice-password-changer:{{ .Tag }}
     ```
 
     **Verify Checksums:**
@@ -192,9 +192,9 @@ release:
 # Disabled since docker.yml already handles multi-platform builds
 # dockers:
 #   - image_templates:
-#       - "ghcr.io/netresearch/ldap-selfservice-password-changer:{{ .Tag }}"
-#       - "ghcr.io/netresearch/ldap-selfservice-password-changer:v{{ .Major }}"
-#       - "ghcr.io/netresearch/ldap-selfservice-password-changer:latest"
+#       - "ghcr.io/lufox-digital/ldap-selfservice-password-changer:{{ .Tag }}"
+#       - "ghcr.io/lufox-digital/ldap-selfservice-password-changer:v{{ .Major }}"
+#       - "ghcr.io/lufox-digital/ldap-selfservice-password-changer:latest"
 #     dockerfile: Dockerfile
 #     use: buildx
 #     build_flag_templates:
