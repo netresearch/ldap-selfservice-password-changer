@@ -430,7 +430,7 @@ func ParseArgs(args []string) (*Opts, error) {
 		fBrandingShowAttribution = fs.Bool(
 			"branding-show-attribution",
 			envBoolOrDefault("BRANDING_SHOW_ATTRIBUTION", true, errs),
-			"Show the \"Built by Netresearch\" footer line.",
+			"Show the \"Built by Lufox\" footer line.",
 		)
 
 		// Optional dedicated service account for password reset (recommended for security)

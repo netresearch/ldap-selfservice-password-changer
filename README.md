@@ -156,7 +156,7 @@ Every value is optional and the defaults reproduce the stock appearance, so an e
 - `BRANDING_PRODUCT_NAME` - Wordmark next to the logo (default: `GopherPass`)
 - `BRANDING_PAGE_TITLE` - Browser tab title of the start page (default: derived from the product name)
 - `BRANDING_LOGO_ALT` - Alternative text for the logo (default: empty, see below)
-- `BRANDING_SHOW_ATTRIBUTION` - Show the "Built by Netresearch" footer line (default: `true`)
+- `BRANDING_SHOW_ATTRIBUTION` - Show the "Built by Lufox" footer line (default: `true`)
 - `BRANDING_DIR` - Directory whose files replace the built-in assets
 
 **Replacing assets.** Mount a directory and drop in only the files you want to change:

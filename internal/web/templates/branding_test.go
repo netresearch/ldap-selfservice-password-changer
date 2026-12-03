@@ -75,10 +75,10 @@ func TestBranding_AttributionCanBeHidden(t *testing.T) {
 	hidden := renderAllPages(t, branding(t, "Acme", "", "", false))
 
 	for name := range shown {
-		if !strings.Contains(shown[name], "Netresearch DTT GmbH") {
+		if !strings.Contains(shown[name], "Lufox Digital GmbH") {
 			t.Errorf("%s should show the attribution when enabled", name)
 		}
-		if strings.Contains(hidden[name], "Netresearch DTT GmbH") {
+		if strings.Contains(hidden[name], "Lufox Digital GmbH") {
 			t.Errorf("%s should hide the attribution when disabled", name)
 		}
 		// The whole landmark goes, not just its text: an empty contentinfo
