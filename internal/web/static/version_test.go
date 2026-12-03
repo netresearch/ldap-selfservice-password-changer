@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	webstatic "github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
+	webstatic "github.com/lufox-digital/ldap-selfservice-password-changer/internal/web/static"
 )
 
 func TestContentVersionChangesWithContent(t *testing.T) {

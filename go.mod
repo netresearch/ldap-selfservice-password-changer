@@ -1,4 +1,4 @@
-module github.com/netresearch/ldap-selfservice-password-changer
+module github.com/lufox-digital/ldap-selfservice-password-changer
 
 go 1.27.0
 

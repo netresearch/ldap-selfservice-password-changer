@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/web/static"
 )
 
 // writeFile creates a file inside dir with the given contents.

@@ -3,7 +3,7 @@ package ratelimit_test
 import (
 	"testing"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/ratelimit"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/ratelimit"
 )
 
 func TestNewIPLimiter(t *testing.T) {

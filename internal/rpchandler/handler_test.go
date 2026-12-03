@@ -7,11 +7,11 @@ import (
 	ldap "github.com/netresearch/simple-ldap-go"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/email"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/ratelimit"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/resettoken"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/rpchandler"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/email"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/options"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/ratelimit"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/resettoken"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/rpchandler"
 )
 
 // TestNewHandlerInvalidLDAP tests New with invalid LDAP configuration.

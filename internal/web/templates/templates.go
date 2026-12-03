@@ -8,8 +8,8 @@ import (
 	"html/template"
 	"io/fs"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
-	webstatic "github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/options"
+	webstatic "github.com/lufox-digital/ldap-selfservice-password-changer/internal/web/static"
 )
 
 //go:embed index.html

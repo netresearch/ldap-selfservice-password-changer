@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/turnstile"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/turnstile"
 )
 
 func withSiteverifyServer(t *testing.T, handler http.HandlerFunc) string {

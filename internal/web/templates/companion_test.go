@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/options"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/web/static"
 )
 
 func TestKeyholderProgressiveEnhancement(t *testing.T) {

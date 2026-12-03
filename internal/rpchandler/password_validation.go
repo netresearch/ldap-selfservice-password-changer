@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/validators"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/options"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/validators"
 )
 
 // MaxPasswordLength defines the maximum allowed password length for LDAP systems.

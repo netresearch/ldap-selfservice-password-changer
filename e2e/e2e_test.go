@@ -17,10 +17,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/csp"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
-	webstatic "github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/web/templates"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/csp"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/options"
+	webstatic "github.com/lufox-digital/ldap-selfservice-password-changer/internal/web/static"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/web/templates"
 )
 
 // createTestApp creates a Fiber app configured for E2E testing.

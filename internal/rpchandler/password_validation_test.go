@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/options"
 )
 
 // TestPluralize tests the pluralize function for singular/plural forms.

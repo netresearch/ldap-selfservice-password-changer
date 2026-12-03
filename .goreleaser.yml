@@ -146,7 +146,7 @@ release:
 
     Self-service password change & reset for LDAP directories.
 
-    **Full Changelog**: https://github.com/netresearch/ldap-selfservice-password-changer/compare/{{ .PreviousTag }}...{{ .Tag }}
+    **Full Changelog**: https://github.com/lufox-digital/ldap-selfservice-password-changer/compare/{{ .PreviousTag }}...{{ .Tag }}
   footer: |
     ---
 
@@ -155,12 +155,12 @@ release:
     **Binary Installation:**
     ```bash
     # Linux (x86_64)
-    wget https://github.com/netresearch/ldap-selfservice-password-changer/releases/download/{{ .Tag }}/ldap-selfservice-password-changer_{{ .Version }}_Linux_x86_64.tar.gz
+    wget https://github.com/lufox-digital/ldap-selfservice-password-changer/releases/download/{{ .Tag }}/ldap-selfservice-password-changer_{{ .Version }}_Linux_x86_64.tar.gz
     tar -xzf ldap-selfservice-password-changer_{{ .Version }}_Linux_x86_64.tar.gz
     sudo mv ldap-selfservice-password-changer /usr/local/bin/
 
     # macOS (Apple Silicon)
-    wget https://github.com/netresearch/ldap-selfservice-password-changer/releases/download/{{ .Tag }}/ldap-selfservice-password-changer_{{ .Version }}_Darwin_arm64.tar.gz
+    wget https://github.com/lufox-digital/ldap-selfservice-password-changer/releases/download/{{ .Tag }}/ldap-selfservice-password-changer_{{ .Version }}_Darwin_arm64.tar.gz
     tar -xzf ldap-selfservice-password-changer_{{ .Version }}_Darwin_arm64.tar.gz
     sudo mv ldap-selfservice-password-changer /usr/local/bin/
     ```

@@ -9,9 +9,9 @@ import (
 	ldap "github.com/netresearch/simple-ldap-go"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/ratelimit"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/resettoken"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/options"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/ratelimit"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/resettoken"
 )
 
 // newResetHandler builds a handler wired with the given mock LDAP client and

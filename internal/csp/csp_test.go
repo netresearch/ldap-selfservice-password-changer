@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/csp"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/csp"
 )
 
 const (

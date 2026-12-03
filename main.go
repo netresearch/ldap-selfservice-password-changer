@@ -18,14 +18,14 @@ import (
 	"github.com/gofiber/fiber/v3/middleware/helmet"
 	"github.com/gofiber/fiber/v3/middleware/static"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/csp"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/email"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/ratelimit"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/resettoken"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/rpchandler"
-	webstatic "github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/web/templates"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/csp"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/email"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/options"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/ratelimit"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/resettoken"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/rpchandler"
+	webstatic "github.com/lufox-digital/ldap-selfservice-password-changer/internal/web/static"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/web/templates"
 )
 
 const (

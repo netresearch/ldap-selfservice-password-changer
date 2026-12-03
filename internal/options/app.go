@@ -15,7 +15,7 @@ import (
 	"github.com/joho/godotenv"
 	ldap "github.com/netresearch/simple-ldap-go"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/email"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/email"
 )
 
 // ResetIdentifierMode selects which identifier types the password reset form accepts.

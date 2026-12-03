@@ -4,7 +4,7 @@ package rpchandler
 import (
 	"testing"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/options"
 )
 
 // FuzzValidateNewPassword fuzzes the ValidateNewPassword function with random inputs.

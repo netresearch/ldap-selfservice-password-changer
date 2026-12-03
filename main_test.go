@@ -21,10 +21,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/csp"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/rpchandler"
-	webstatic "github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/csp"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/options"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/rpchandler"
+	webstatic "github.com/lufox-digital/ldap-selfservice-password-changer/internal/web/static"
 )
 
 // TestRunHealthCheckSuccess tests runHealthCheck with a successful health endpoint.

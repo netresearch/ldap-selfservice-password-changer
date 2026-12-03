@@ -9,8 +9,8 @@ import (
 
 	ldap "github.com/netresearch/simple-ldap-go"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/options"
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/resettoken"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/options"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/resettoken"
 )
 
 // errIdentifierRejected is returned by resolveResetUser when the supplied

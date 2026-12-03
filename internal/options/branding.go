@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/web/static"
 )
 
 // DefaultProductName is the wordmark shown when BRANDING_PRODUCT_NAME is unset.

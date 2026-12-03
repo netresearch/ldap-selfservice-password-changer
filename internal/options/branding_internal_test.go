@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/web/static"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/web/static"
 )
 
 func TestBuildBranding_DefaultsReproduceTheStockAppearance(t *testing.T) {

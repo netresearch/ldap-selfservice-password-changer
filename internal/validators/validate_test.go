@@ -3,7 +3,7 @@ package validators_test
 import (
 	"testing"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/validators"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/validators"
 )
 
 type TestCase struct {

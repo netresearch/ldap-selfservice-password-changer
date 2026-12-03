@@ -3,7 +3,7 @@ package email_test
 import (
 	"testing"
 
-	"github.com/netresearch/ldap-selfservice-password-changer/internal/email"
+	"github.com/lufox-digital/ldap-selfservice-password-changer/internal/email"
 )
 
 func TestNewService(t *testing.T) {
