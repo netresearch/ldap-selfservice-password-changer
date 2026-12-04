@@ -11,7 +11,7 @@ permissions: {}
 
 jobs:
   ts:
-    uses: netresearch/.github/.github/workflows/ts-check.yml@main
+    uses: lufox-digital/.github/.github/workflows/ts-check.yml@main
     with:
       # The type check is `bun run js:build`, which emits into
       # internal/web/static/js — the JavaScript half of what static.go embeds,

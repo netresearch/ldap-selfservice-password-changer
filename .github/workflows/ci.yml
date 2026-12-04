@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   go-check:
-    uses: netresearch/.github/.github/workflows/go-check.yml@main
+    uses: lufox-digital/.github/.github/workflows/go-check.yml@main
     with:
       enable-smoke-fast-feedback: true
       enable-fuzz: true
