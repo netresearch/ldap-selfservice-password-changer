@@ -42,7 +42,7 @@ type Branding struct {
 	// deliberately ignored while a wordmark is rendered — see LogoAltText.
 	LogoAlt string
 
-	// ShowAttribution controls the "Built by Netresearch" footer line.
+	// ShowAttribution controls the "Built by Lufox" footer line.
 	ShowAttribution bool
 
 	// HasDarkLogo reports whether the branding directory supplies a dark-mode
